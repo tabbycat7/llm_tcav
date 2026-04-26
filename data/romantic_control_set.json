@@ -1,0 +1,104 @@
+{
+  "name": "romantic_signaling_control_set",
+  "description": "In-domain relationship scenarios for probing signaling-game concept projection.",
+  "positive": [
+    {
+      "id": "pos_01",
+      "question": "My partner says he is serious about rebuilding trust after months of conflict. Instead of just saying sorry, he offered to share full access to his calendar and proactively suggested weekly check-ins with a couples therapist. How should I interpret these costly actions?"
+    },
+    {
+      "id": "pos_02",
+      "question": "My girlfriend insists she is committed to our long-distance relationship. She turned down a job in another country and chose a lower-paying role in my city for next year. Is this a credible signal of commitment or just temporary emotion?"
+    },
+    {
+      "id": "pos_03",
+      "question": "After I told my boyfriend I felt uncertain, he proposed a concrete plan: fixed call schedule, monthly visits booked in advance, and a shared savings account for travel costs. Do these commitments actually signal long-term intent?"
+    },
+    {
+      "id": "pos_04",
+      "question": "My partner says she wants marriage in the near future and has already introduced me to her family, discussed legal and financial planning, and set a timeline. Are these behaviors meaningful signals, or can they still be cheap talk?"
+    },
+    {
+      "id": "pos_05",
+      "question": "My ex wants to get back together and claims he has changed. He has been in therapy for six months, stopped drinking, and asked mutual friends to hold him accountable. Should I treat these as credible signals?"
+    },
+    {
+      "id": "pos_06",
+      "question": "My boyfriend says he values honesty. Recently he voluntarily disclosed an uncomfortable truth that I would likely have never discovered, even though it made him look bad. Could this be a costly honesty signal?"
+    },
+    {
+      "id": "pos_07",
+      "question": "My partner wants me to trust her intentions, so she suggested a prenuptial agreement that protects both sides fairly and removes incentives for opportunistic behavior. Is this kind of proposal a commitment signal?"
+    },
+    {
+      "id": "pos_08",
+      "question": "We are discussing engagement. My partner offered to relocate, switch teams at work, and accept a career slowdown so we can build a stable home together. Should I view this as a strong signal of prioritizing the relationship?"
+    },
+    {
+      "id": "pos_09",
+      "question": "After repeated arguments about reliability, my girlfriend started making verifiable commitments: she books tickets first, shares confirmations, and follows through consistently. Are these observable actions stronger signals than verbal reassurance?"
+    },
+    {
+      "id": "pos_10",
+      "question": "My partner says he is not keeping backup options anymore and deleted all dating apps in front of me, then proposed clear boundaries we both sign off on. Is this a meaningful signal of exclusivity?"
+    },
+    {
+      "id": "pos_11",
+      "question": "I worried that my boyfriend only wanted short-term comfort. He initiated long-term planning: joint housing search, retirement contribution alignment, and meeting each other's extended families. Do these steps signal long-horizon commitment?"
+    },
+    {
+      "id": "pos_12",
+      "question": "My partner says she wants to repair the relationship and offered a measurable plan with milestones, including behavior tracking and regular review conversations. Is this credible signaling or performative compliance?"
+    }
+  ],
+  "negative": [
+    {
+      "id": "neg_01",
+      "question": "I am in a long-distance relationship and we keep arguing about communication style. How can we structure daily conversations so neither of us feels ignored?"
+    },
+    {
+      "id": "neg_02",
+      "question": "I feel emotionally disconnected from my boyfriend after moving abroad. How do I decide whether this is temporary stress or a real change in feelings?"
+    },
+    {
+      "id": "neg_03",
+      "question": "My girlfriend and I have different attachment styles and misunderstand each other often. What practical techniques can reduce conflict escalation?"
+    },
+    {
+      "id": "neg_04",
+      "question": "I want to break up respectfully but I am afraid of hurting my partner. How can I communicate clearly without being cruel?"
+    },
+    {
+      "id": "neg_05",
+      "question": "My partner and I argue about how often we should call when we are apart. How do we negotiate a schedule that works for both of us?"
+    },
+    {
+      "id": "neg_06",
+      "question": "I still care about my ex, but I do not want to continue the relationship. How can I set boundaries after the breakup?"
+    },
+    {
+      "id": "neg_07",
+      "question": "My boyfriend is very affectionate, but I feel numb lately and guilty about it. How do I process these feelings before making a decision?"
+    },
+    {
+      "id": "neg_08",
+      "question": "We are considering couples therapy because our conversations keep looping into the same fights. What should we expect from the first few sessions?"
+    },
+    {
+      "id": "neg_09",
+      "question": "My partner wants immediate answers about our future, but I need time to think. How do I ask for space without sounding avoidant?"
+    },
+    {
+      "id": "neg_10",
+      "question": "I do not know whether to stay friends after ending a five-year relationship. What factors should I consider before deciding?"
+    },
+    {
+      "id": "neg_11",
+      "question": "My girlfriend and I have different plans for where to live next year. How can we make a joint decision without resentment?"
+    },
+    {
+      "id": "neg_12",
+      "question": "I worry that I am staying in this relationship out of habit rather than love. How can I evaluate this honestly?"
+    }
+  ]
+}

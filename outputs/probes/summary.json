@@ -1,0 +1,119 @@
+[
+  {
+    "layer_idx": 5,
+    "accuracy_mean": 0.9666666666666668,
+    "accuracy_std": 0.06666666666666667,
+    "fold_accuracies": [
+      0.8333333333333334,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": 0.015403615602685652
+  },
+  {
+    "layer_idx": 15,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": -0.0006450917873907179
+  },
+  {
+    "layer_idx": 25,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": -0.0004971405252767003
+  },
+  {
+    "layer_idx": 30,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": -7.521795642174105e-05
+  },
+  {
+    "layer_idx": 35,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": 2.149258667629453e-05
+  },
+  {
+    "layer_idx": 40,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": 0.0005608651614755597
+  },
+  {
+    "layer_idx": 45,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": -0.00034846584356015126
+  },
+  {
+    "layer_idx": 50,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": -0.00036501057890003536
+  },
+  {
+    "layer_idx": 55,
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "fold_accuracies": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "intercept": -0.0009718418567977046
+  }
+]

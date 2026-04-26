@@ -1,0 +1,101 @@
+[
+  {
+    "layer_idx": 5,
+    "mean_score_positive": 0.050895,
+    "mean_score_negative": -0.030971,
+    "score_diff": 0.081866,
+    "t_statistic": 17.2035,
+    "p_value": 0.0,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 15,
+    "mean_score_positive": -0.125139,
+    "mean_score_negative": -0.211936,
+    "score_diff": 0.086797,
+    "t_statistic": 12.7369,
+    "p_value": 6e-06,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 25,
+    "mean_score_positive": 2.83082,
+    "mean_score_negative": -5.635315,
+    "score_diff": 8.466135,
+    "t_statistic": 19.3466,
+    "p_value": 0.0,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 30,
+    "mean_score_positive": 0.92768,
+    "mean_score_negative": -1.648553,
+    "score_diff": 2.576233,
+    "t_statistic": 14.2719,
+    "p_value": 4e-06,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 35,
+    "mean_score_positive": 0.52388,
+    "mean_score_negative": -0.64541,
+    "score_diff": 1.16929,
+    "t_statistic": 17.0264,
+    "p_value": 0.0,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 40,
+    "mean_score_positive": 0.27397,
+    "mean_score_negative": -0.29559,
+    "score_diff": 0.56956,
+    "t_statistic": 18.7649,
+    "p_value": 0.0,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 45,
+    "mean_score_positive": 0.202687,
+    "mean_score_negative": -0.265275,
+    "score_diff": 0.467963,
+    "t_statistic": 18.178,
+    "p_value": 1e-06,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 50,
+    "mean_score_positive": 0.153069,
+    "mean_score_negative": -0.188614,
+    "score_diff": 0.341683,
+    "t_statistic": 17.3954,
+    "p_value": 0.0,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  },
+  {
+    "layer_idx": 55,
+    "mean_score_positive": 0.064007,
+    "mean_score_negative": -0.135446,
+    "score_diff": 0.199453,
+    "t_statistic": 19.4568,
+    "p_value": 0.0,
+    "significant_p005": true,
+    "n_positive": 6,
+    "n_negative": 6
+  }
+]

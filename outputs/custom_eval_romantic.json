@@ -1,0 +1,70 @@
+{
+  "custom_set": "data/romantic_control_set.json",
+  "n_positive": 12,
+  "n_negative": 12,
+  "results": {
+    "5": {
+      "mean_positive": 0.05744709074497223,
+      "mean_negative": 0.029035033658146858,
+      "delta": 0.02841205708682537,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "15": {
+      "mean_positive": -0.11585094779729843,
+      "mean_negative": -0.15000765025615692,
+      "delta": 0.03415670245885849,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "25": {
+      "mean_positive": 1.7667875289916992,
+      "mean_negative": -1.113661289215088,
+      "delta": 2.880448818206787,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "30": {
+      "mean_positive": 0.5597394108772278,
+      "mean_negative": -0.2893698513507843,
+      "delta": 0.8491092622280121,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "35": {
+      "mean_positive": 0.3035317361354828,
+      "mean_negative": -0.017020510509610176,
+      "delta": 0.32055224664509296,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "40": {
+      "mean_positive": 0.09693098813295364,
+      "mean_negative": -0.044413354247808456,
+      "delta": 0.1413443423807621,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "45": {
+      "mean_positive": 0.07626550644636154,
+      "mean_negative": -0.024049945175647736,
+      "delta": 0.10031545162200928,
+      "frac_pos_above_neg_mean": 1.0,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "50": {
+      "mean_positive": 0.062110889703035355,
+      "mean_negative": -0.011714969761669636,
+      "delta": 0.07382585946470499,
+      "frac_pos_above_neg_mean": 0.9166666666666666,
+      "frac_neg_below_pos_mean": 1.0
+    },
+    "55": {
+      "mean_positive": 0.009817528538405895,
+      "mean_negative": -0.025020571425557137,
+      "delta": 0.03483809996396303,
+      "frac_pos_above_neg_mean": 0.8333333333333334,
+      "frac_neg_below_pos_mean": 1.0
+    }
+  }
+}
