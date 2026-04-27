@@ -15,6 +15,9 @@ Usage
     # Run full pipeline from scratch
     python run_tcav.py --model-path ./gemma-4-31b-it
 
+    # Probe all decoder layers
+    python run_tcav.py --all-layers
+
     # Skip extraction (reuse cached activations)
     python run_tcav.py --skip-extract
 
@@ -54,15 +57,20 @@ def check_gpu() -> None:
 
 def step_extract(args: argparse.Namespace) -> None:
     """Step 1: extract activations."""
-    from tcav.dataset import get_signaling_game_dataset, get_test_dataset
+    from tcav.dataset import load_dataset_for_pipeline
     from tcav.extract import ActivationExtractor
 
-    ds = get_signaling_game_dataset()
-    test = get_test_dataset()
+    ds, test, dataset_source = load_dataset_for_pipeline(args.dataset)
+    if not test:
+        raise ValueError(
+            "Dataset has no test split. Add a non-empty 'test' array in dataset JSON."
+        )
+    print(f"[pipeline] Using dataset: {dataset_source}")
 
     extractor = ActivationExtractor(
         model_path=args.model_path,
         target_layers=args.layers,
+        all_layers=args.all_layers,
         pooling=args.pooling,
         device_map=args.device_map,
         torch_dtype=args.torch_dtype,
@@ -221,8 +229,27 @@ def parse_args() -> argparse.Namespace:
                         help="Path to local Gemma model directory")
     parser.add_argument("--output-dir", default="./outputs",
                         help="Root directory for all outputs (default: ./outputs)")
-    parser.add_argument("--layers", nargs="*", type=int, default=None,
-                        help="Layer indices to probe (default: 5 15 25 30 35 40 45 50 55)")
+    parser.add_argument(
+        "--dataset",
+        default="./data/signaling_game_dataset.json",
+        help=(
+            "Dataset JSON path. If file doesn't exist, a default dataset JSON "
+            "will be created automatically."
+        ),
+    )
+    layer_mode = parser.add_mutually_exclusive_group()
+    layer_mode.add_argument(
+        "--layers",
+        nargs="*",
+        type=int,
+        default=None,
+        help="Layer indices to probe (default: 5 15 25 30 35 40 45 50 55)",
+    )
+    layer_mode.add_argument(
+        "--all-layers",
+        action="store_true",
+        help="Probe all decoder layers",
+    )
     parser.add_argument("--pooling", default="last_token",
                         choices=["last_token", "mean"])
     parser.add_argument("--n-folds", type=int, default=5)
@@ -245,9 +272,15 @@ def main() -> int:
     t0 = time.time()
 
     print("=" * 60)
-    print(" TCAV Pipeline — Signaling Game Concept Probing")
+    print(" TCAV Pipeline for Concept Probing")
     print(" Model: Gemma-4-31B-IT")
     print(f" Output: {Path(args.output_dir).resolve()}")
+    if args.all_layers:
+        print(" Layers: all decoder layers")
+    elif args.layers:
+        print(f" Layers: {args.layers}")
+    else:
+        print(" Layers: default subset [5, 15, 25, 30, 35, 40, 45, 50, 55]")
     print("=" * 60)
 
     check_gpu()

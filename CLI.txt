@@ -1,0 +1,7 @@
+python scripts/extract_test_from_theory_json.py \
+  --source data/google-gemma-4-31b-it.json \
+  --canonical-name "nash equilibrium" \
+  --target data/nash_equilibrium.json \
+  --label 1 \
+  --merge append \
+  --dedupe

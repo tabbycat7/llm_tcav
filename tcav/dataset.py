@@ -9,7 +9,9 @@ Negative examples: general business scenarios with NO signaling dynamic
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 @dataclass
@@ -159,3 +161,111 @@ def get_test_dataset() -> list[TestSample]:
             label=0,
         ),
     ]
+
+
+def _default_dataset_payload() -> dict:
+    train = get_signaling_game_dataset()
+    test = get_test_dataset()
+    return {
+        "name": "signaling_game_business_en",
+        "description": "Default TCAV dataset for signaling-game concept probing.",
+        "train": {
+            "positive": train.positive,
+            "negative": train.negative,
+        },
+        "test": [
+            {"text": sample.text, "label": sample.label}
+            for sample in test
+        ],
+    }
+
+
+def save_dataset_json(
+    path: str | Path,
+    train: ConceptDataset | None = None,
+    test: list[TestSample] | None = None,
+    *,
+    name: str = "custom_tcav_dataset",
+    description: str = "",
+) -> Path:
+    """Save train/test dataset to JSON."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    if train is None and test is None:
+        payload = _default_dataset_payload()
+    else:
+        if train is None:
+            raise ValueError("train must be provided when test is provided.")
+        payload = {
+            "name": name,
+            "description": description,
+            "train": {
+                "positive": train.positive,
+                "negative": train.negative,
+            },
+            "test": [
+                {"text": sample.text, "label": int(sample.label)}
+                for sample in (test or [])
+            ],
+        }
+
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
+def load_dataset_json(path: str | Path) -> tuple[ConceptDataset, list[TestSample]]:
+    """Load train/test dataset from JSON.
+
+    Supported schemas:
+    1) {"train": {"positive": [...], "negative": [...]}, "test": [...]}
+    2) {"positive": [...], "negative": [...], "test": [...]}  (legacy)
+    """
+    path = Path(path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+
+    train_payload = payload.get("train", payload)
+    positive = train_payload.get("positive")
+    negative = train_payload.get("negative")
+    if not isinstance(positive, list) or not isinstance(negative, list):
+        raise ValueError("Dataset JSON must contain train.positive/train.negative lists.")
+    if not all(isinstance(x, str) for x in positive + negative):
+        raise ValueError("All train positive/negative samples must be strings.")
+
+    test_samples: list[TestSample] = []
+    for item in payload.get("test", []):
+        if isinstance(item, str):
+            raise ValueError("Test items must be objects with text/question and label.")
+        if not isinstance(item, dict):
+            raise ValueError("Each test item must be a JSON object.")
+        text = item.get("text", item.get("question"))
+        label = item.get("label")
+        if not isinstance(text, str):
+            raise ValueError("Each test item must contain a string field: text or question.")
+        if label not in (0, 1):
+            raise ValueError("Each test item label must be 0 or 1.")
+        test_samples.append(TestSample(text=text, label=int(label)))
+
+    return ConceptDataset(positive=positive, negative=negative), test_samples
+
+
+def load_dataset_for_pipeline(dataset_json: str | Path | None) -> tuple[ConceptDataset, list[TestSample], str]:
+    """Load dataset for run_tcav pipeline.
+
+    If `dataset_json` exists, load from it.
+    If it does not exist, create a default JSON file at that path and load it.
+    If `dataset_json` is None, use in-code default dataset.
+    """
+    if dataset_json is None:
+        return get_signaling_game_dataset(), get_test_dataset(), "built-in default dataset"
+
+    dataset_path = Path(dataset_json).expanduser().resolve()
+    if not dataset_path.exists():
+        save_dataset_json(dataset_path)
+        print(
+            f"[dataset] WARNING: file did not exist; wrote DEFAULT dataset (30+30 train, 12 test) to:\n"
+            f"          {dataset_path}\n"
+            "          If you meant a different file, check the path (e.g. `data/...` vs `.data/...`).",
+        )
+    train, test = load_dataset_json(dataset_path)
+    return train, test, str(dataset_path)

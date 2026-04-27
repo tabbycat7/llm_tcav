@@ -51,12 +51,17 @@ class ActivationExtractor:
         self,
         model_path: str | Path,
         target_layers: list[int] | None = None,
+        all_layers: bool = False,
         pooling: str = "last_token",
         device_map: str = "auto",
         torch_dtype: str = "auto",
     ) -> None:
         self.model_path = Path(model_path).resolve()
-        self.target_layers = target_layers or [5, 15, 25, 30, 35, 40, 45, 50, 55]
+        if target_layers is None:
+            self.target_layers = [5, 15, 25, 30, 35, 40, 45, 50, 55]
+        else:
+            self.target_layers = list(target_layers)
+        self.all_layers = all_layers
         self.pooling = pooling
         self.device_map = device_map
         self.torch_dtype = torch_dtype
@@ -90,7 +95,10 @@ class ActivationExtractor:
 
         self._layers = find_decoder_layers(self.model)
         n_layers = len(self._layers)
-        self.target_layers = [i for i in self.target_layers if i < n_layers]
+        if self.all_layers:
+            self.target_layers = list(range(n_layers))
+        else:
+            self.target_layers = [i for i in self.target_layers if 0 <= i < n_layers]
         print(f"[extract] {n_layers} decoder layers found; "
               f"will hook layers {self.target_layers}")
 
@@ -210,8 +218,19 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Extract activations for TCAV.")
     parser.add_argument("--model-path", default="./gemma-4-31b-it")
     parser.add_argument("--output-dir", default="./outputs/activations")
-    parser.add_argument("--layers", nargs="*", type=int, default=None,
-                        help="Layer indices to probe (default: 5 15 25 30 35 40 45 50 55)")
+    layer_mode = parser.add_mutually_exclusive_group()
+    layer_mode.add_argument(
+        "--layers",
+        nargs="*",
+        type=int,
+        default=None,
+        help="Layer indices to probe (default: 5 15 25 30 35 40 45 50 55)",
+    )
+    layer_mode.add_argument(
+        "--all-layers",
+        action="store_true",
+        help="Probe all decoder layers",
+    )
     parser.add_argument("--pooling", default="last_token", choices=["last_token", "mean"])
     parser.add_argument("--device-map", default="auto")
     parser.add_argument("--torch-dtype", default="auto",
@@ -226,6 +245,7 @@ def main() -> int:
     extractor = ActivationExtractor(
         model_path=args.model_path,
         target_layers=args.layers,
+        all_layers=args.all_layers,
         pooling=args.pooling,
         device_map=args.device_map,
         torch_dtype=args.torch_dtype,
